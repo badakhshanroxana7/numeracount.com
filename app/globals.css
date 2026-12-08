@@ -138,3 +138,12 @@ dialog.modal::backdrop{background:rgb(14 44 31 / .65)}
 .accessibility-help-link{display:inline-flex;align-items:center;min-height:44px}
 .auth-help .accessibility-help-link{display:flex;width:fit-content}
 .footer-inner{flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+
+/* Public privacy information. */
+.privacy-date{font-size:14px}
+.privacy-page ul{padding-left:24px;color:var(--muted)}
+.privacy-page li{margin-bottom:12px}
+.privacy-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px}
+.privacy-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.contact-privacy-note{max-width:440px;color:#455f50;font-size:14px;line-height:1.7;margin:20px 0 0}
+.contact-privacy-note a{text-decoration:underline;text-underline-offset:4px}
