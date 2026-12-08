@@ -51,6 +51,8 @@ otpError = { status: 429, code: 'over_email_send_rate_limit' };
 assert.equal((await routes['auth/send-link'](request('auth/send-link', { email }))).status, 429);
 const signedOut = await routes['auth/signout'](request('auth/signout', {}));
 assert.equal(calls.signout, 1); assert.equal(signedOut.status, 303); assert.equal(signedOut.headers.get('location'), origin + '/');
+const proxiedSignout = await routes['auth/signout'](new Request('https://internal-host.example/api/auth/signout', { method: 'POST', headers: { Origin: origin } }));
+assert.equal(proxiedSignout.headers.get('location'), origin + '/', 'Sign-out redirects must use the configured public origin, not a proxy/internal host');
 actor = null;
 assert.equal((await routes.clients(request('clients', {}))).status, 403, 'An unauthenticated visitor cannot create a client');
 actor = { role: 'client' };

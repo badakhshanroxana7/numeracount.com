@@ -164,3 +164,5 @@ dialog.modal::backdrop{background:rgb(14 44 31 / .65)}
 .mfa-form .mfa-success{padding:14px;border:1px solid #397e56;border-radius:8px;background:#eaf6ed;color:#215b3a}
 .mfa-setup-notice{padding:20px;border:1px solid #8bab95;border-radius:10px;background:#eaf4ed;margin-top:24px}
 .mfa-setup-notice p{font-size:14px;line-height:1.7;color:#455f50;margin:10px 0}
+
+.mfa-account-email{overflow-wrap:anywhere}

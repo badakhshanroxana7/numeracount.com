@@ -6,5 +6,6 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) return authJSON({ error: "Forbidden" }, 403);
   const supabase = await userClient();
   await supabase.auth.signOut();
-  return NextResponse.redirect(new URL("/", request.url), 303);
+  const origin = new URL(process.env.SITE_URL || request.url).origin;
+  return NextResponse.redirect(new URL("/", origin), 303);
 }
