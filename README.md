@@ -50,3 +50,52 @@ Clients use their registered email address as their username. The login page def
 Setup/recovery email redirects use the existing allowlisted `/auth/callback`. Recovery and invitations establish one-time sessions in the receiving browser; the password page consumes the URL fragment, removes it from browser history, validates the user, and permits updating only that user's password. Requests are checked against the configured SITE_URL origin. Recovery responses do not reveal whether an email is registered. Ordinary password sign-in creates no accounts. File ownership and no-delete policies remain unchanged.
 
 New passwords use 12–72 characters and support password managers, pasting and a show-password control. Existing magic-link clients can also sign in using that alternative and visit `/auth/password` to set their own password. Supabase's configured password policy and rate limits also apply.
+
+## Staff MFA rollout
+
+The staff-only `/auth/mfa` page supports explicit TOTP enrollment, verification,
+backup authenticators, cancellation of unfinished enrollment, and removal of a
+verified device only after another factor is verified. Setup material is returned
+only to the authenticated staff user with no-store/no-referrer headers. The
+website does not generate recovery codes or offer email/password-reset bypasses.
+
+`getIdentity()` verifies the user with Supabase, reads the role from the server-only
+profiles table, and verifies JWT claims before accepting AAL2. Portal pages route
+staff needing MFA to `/auth/mfa`. All existing staff API and document guards use
+`getActor()`, which denies staff access until required MFA is complete. Client
+ownership checks are preserved. MFA mutations use the user's Supabase client,
+never the service-role client, and validate each factor against that user's list.
+An AAL1 session with an existing verified factor cannot enroll/verify a replacement
+pending factor, cancel devices, or remove devices to bypass its existing factor.
+
+Start with `STAFF_MFA_REQUIRED=false` (or unset). Unenrolled staff retain portal
+access during rollout. Staff with an enrolled factor must complete MFA on later
+sign-ins, including after password recovery. This is enrollment-based enforcement,
+not mandatory MFA for every staff account. Supabase's own account/device management
+and recovery settings remain separate from the website.
+
+Before setting `STAFF_MFA_REQUIRED=true`, have every staff user:
+
+1. Sign in and open Security & MFA from the portal (or `/auth/mfa`).
+2. Enroll a primary authenticator and verify a current six-digit code.
+3. Add and verify a backup authenticator accessible if the primary device is lost.
+4. Sign in in a separate browser session and verify the backup code works.
+5. Verify the server denies staff client-creation, document, and Box operations at
+   AAL1, and allows the expected operations only after AAL2.
+6. Establish an administrator-controlled recovery procedure with independent
+   identity verification. Never ask a user to email setup keys or one-time codes.
+
+Only then enable mandatory staff MFA and redeploy. No database migration is needed
+for these application guards. This does not verify live Storage RLS or change
+Supabase project-wide authentication settings. Avoid claiming those were tested
+unless a controlled integration test was actually run against the intended project.
+
+Local isolated checks (no email, real accounts, or production records):
+
+```bash
+node scripts/test-mfa.mjs
+node scripts/test-mfa-session.mjs
+node scripts/test-request-guards.mjs
+npm run typecheck
+npm run build
+```

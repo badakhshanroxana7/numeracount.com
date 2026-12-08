@@ -147,3 +147,20 @@ dialog.modal::backdrop{background:rgb(14 44 31 / .65)}
 .privacy-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .contact-privacy-note{max-width:440px;color:#455f50;font-size:14px;line-height:1.7;margin:20px 0 0}
 .contact-privacy-note a{text-decoration:underline;text-underline-offset:4px}
+
+/* Staff MFA enrollment and challenge. */
+.mfa-form h2{font-size:22px;line-height:1.35;margin:28px 0 12px}
+.mfa-form p{font-size:14px;line-height:1.8;color:#455f50}
+.mfa-form .plain-button{display:inline-flex;align-items:center;min-height:44px;padding:9px 0;color:#256e4e;text-decoration:underline;text-underline-offset:4px;white-space:normal;text-align:left}
+.mfa-form select{width:100%;font:inherit;padding:13px;border:1px solid #7a8f82;border-radius:8px;background:#fff;color:var(--ink)}
+.mfa-qr{display:block;width:min(216px,100%);height:auto;margin:20px auto;background:white;border:12px solid white;border-radius:8px}
+.mfa-manual-key,.mfa-recovery{margin:20px 0;border:1px solid #9fb8a8;border-radius:8px;padding:14px}
+.mfa-manual-key summary,.mfa-recovery summary{cursor:pointer;min-height:32px;font-size:14px;font-weight:700}
+.mfa-manual-key code{display:block;font-size:15px;overflow-wrap:anywhere;background:#eaf4ed;padding:12px;border-radius:5px}
+.mfa-devices ul{padding:0;list-style:none}
+.mfa-devices li{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.mfa-devices li span{min-width:0;overflow-wrap:anywhere}
+.mfa-devices small{display:block;color:#455f50;margin-top:5px}
+.mfa-form .mfa-success{padding:14px;border:1px solid #397e56;border-radius:8px;background:#eaf6ed;color:#215b3a}
+.mfa-setup-notice{padding:20px;border:1px solid #8bab95;border-radius:10px;background:#eaf4ed;margin-top:24px}
+.mfa-setup-notice p{font-size:14px;line-height:1.7;color:#455f50;margin:10px 0}
