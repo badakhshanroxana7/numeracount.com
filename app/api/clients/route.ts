@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/auth-requests";
 import { getActor } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase";
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const actor = await getActor();
   if (!actor || actor.role !== "staff") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const { name, email } = await request.json();
+  const input = await request.json().catch(() => null);
+  const name = input?.name, email = input?.email;
   if (typeof name !== "string" || typeof email !== "string" || !name.trim() || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Enter a name and valid email." }, { status: 400 });
   }

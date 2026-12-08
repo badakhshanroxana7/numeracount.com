@@ -86,6 +86,6 @@ export default function Home() {
         <div className="contact-details"><span>Email Numeracount</span><a href={contactHref} className="contact-email">{email}</a><a href={contactHref} className="button button-primary">Email our team <ArrowRight size={18} aria-hidden="true"/></a><p className="contact-privacy-note">For your privacy, please don’t include sensitive documents or account credentials in an initial email. <Link href="/privacy">Read our privacy notice.</Link></p></div>
       </div></section>
     </main>
-    <footer className="footer"><div className="container footer-inner"><Brand/><span>© {new Date().getFullYear()} Numeracount. All rights reserved.</span><a href={contactHref}>{email}</a><Link className="accessibility-help-link" href="/privacy">Privacy notice</Link><Link className="accessibility-help-link" href="/accessibility">Accessibility help</Link></div></footer>
+    <footer className="footer"><div className="container footer-inner"><Brand/><span>© {new Date().getFullYear()} Numeracount. All rights reserved.</span><a href={contactHref}>{email}</a><Link className="accessibility-help-link" href="/terms">Terms of Service</Link><Link className="accessibility-help-link" href="/privacy">Privacy notice</Link><Link className="accessibility-help-link" href="/cookies">Cookie notice</Link><Link className="accessibility-help-link" href="/accessibility">Accessibility help</Link></div></footer>
   </div>;
 }

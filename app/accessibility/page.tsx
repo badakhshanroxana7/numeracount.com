@@ -21,7 +21,7 @@ export default function AccessibilityPage() {
       <p>The website includes a skip-to-content link, keyboard focus indicators, labeled sign-in fields, and password-manager support. You can use your browser’s zoom and text-size controls.</p>
       <h2>Continuing improvements</h2>
       <p>We use accessibility checks and reported issues to guide improvements. Automated checks alone cannot establish accessibility for every person, device, or assistive technology. This page is a way to request assistance and report barriers; it is not a certification of compliance.</p>
-      <Link className="text-link" href="/">Return to Numeracount</Link>
+      <nav className="privacy-links" aria-label="Website information"><Link href="/">Return to Numeracount</Link><Link href="/terms">Terms of Service</Link><Link href="/privacy">Privacy notice</Link><Link href="/cookies">Cookie notice</Link></nav>
     </main>
   </>;
 }
