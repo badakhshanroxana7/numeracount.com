@@ -39,7 +39,7 @@ export default function LoginForm({ initialMode = "password", initialError = fal
       {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
       {sent && <button className="plain-button" type="button" onClick={() => setSent(false)}>Use a different email</button>}
     </form>
-    <div className="auth-options" aria-label="Other sign-in options">
+    <div className="auth-options" role="group" aria-label="Other sign-in options">
       {mode !== "reset" && <button className="plain-button" type="button" disabled={busy} onClick={() => changeMode("reset")}>Set up or reset password</button>}
       {mode !== "password" && <button className="plain-button" type="button" disabled={busy} onClick={() => changeMode("password")}>Back to password sign-in</button>}
       {mode !== "link" && <button className="plain-button" type="button" disabled={busy} onClick={() => changeMode("link")}>Use an email sign-in link instead</button>}
