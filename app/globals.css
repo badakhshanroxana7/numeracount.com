@@ -166,3 +166,14 @@ dialog.modal::backdrop{background:rgb(14 44 31 / .65)}
 .mfa-setup-notice p{font-size:14px;line-height:1.7;color:#455f50;margin:10px 0}
 
 .mfa-account-email{overflow-wrap:anywhere}
+
+/* Keep focus and controls usable with keyboards, zoom, and text spacing. */
+:where(select,textarea,summary):focus-visible,
+.auth-form input:focus-visible,.modal input:focus-visible{outline:3px solid #095d40;outline-offset:4px}
+.button{white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.plain-button{min-height:44px}
+.upload-status{font-size:14px;line-height:1.7;color:#345d48;overflow-wrap:anywhere;max-width:100%}
+.upload-status:empty{margin:0}
+.upload-control{max-width:100%}
+.client-card h2,.mfa-form p{overflow-wrap:anywhere}
+@media(forced-colors:active){.auth-form input:focus-visible,.modal input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:Highlight}}
