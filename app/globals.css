@@ -177,3 +177,57 @@ dialog.modal::backdrop{background:rgb(14 44 31 / .65)}
 .upload-control{max-width:100%}
 .client-card h2,.mfa-form p{overflow-wrap:anywhere}
 @media(forced-colors:active){.auth-form input:focus-visible,.modal input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:Highlight}}
+
+/* Keep desktop service cards; use native disclosures for a shorter phone page. */
+.service-mobile{display:none}
+@media(max-width:650px){
+  .bookkeeping-site .hero{min-height:0;padding-top:26px;padding-bottom:34px;gap:0}
+  .bookkeeping-site .hero h1{font-size:40px;margin:20px 0;line-height:1.15}
+  .bookkeeping-site .hero-copy>p{font-size:15px;line-height:1.7}
+  .bookkeeping-site .hero-actions{gap:8px 18px;margin-top:22px}
+  .bookkeeping-site .hero-proof{margin:18px 0 0;font-size:12px}
+  .bookkeeping-site .bookkeeping-visual,.bookkeeping-site .trust-strip{display:none}
+  .bookkeeping-site .steps-section{padding-top:38px;padding-bottom:42px}
+  .bookkeeping-site .section-heading{text-align:left}
+  .bookkeeping-site .section-heading h2,.bookkeeping-site .about-grid h2,.bookkeeping-site .faq-intro h2{font-size:28px;line-height:1.3;margin:13px 0 16px}
+  .bookkeeping-site .section-heading h2 br,.bookkeeping-site .about-grid h2 br,.bookkeeping-site .faq-intro h2 br{display:none}
+  .bookkeeping-site .section-heading p{font-size:14px;line-height:1.7}
+  .service-detail-grid{gap:10px;margin-top:25px}
+  .service-desktop{display:none}
+  .service-mobile{display:block;border:1px solid #c7d4ca;border-radius:12px;background:#fff;min-width:0}
+  .service-mobile summary{padding:20px;cursor:pointer;list-style:none;border-radius:12px}
+  .service-mobile summary::-webkit-details-marker{display:none}
+  .service-mobile summary:focus-visible{outline:3px solid #095d40;outline-offset:3px}
+  .service-mobile-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .service-mobile-heading>[role=heading]{font-family:var(--font-manrope),Arial,sans-serif;font-size:18px;font-weight:800;line-height:1.4;letter-spacing:-.035em}
+  .service-toggle{display:grid;place-items:center;flex-shrink:0;width:24px;height:26px;color:#246b50;font-size:24px;line-height:1}
+  .service-toggle::before{content:'+'}
+  .service-mobile[open] .service-toggle::before{content:'−'}
+  .service-mobile-description{display:block;font-size:14px;line-height:1.7;color:#455f50;margin-top:10px}
+  .service-mobile-content{padding:0 20px 20px;font-size:14px;line-height:1.75;color:#455f50}
+  .service-mobile-content ul{padding-left:20px;margin:0 0 18px}
+  .service-mobile-content li{margin-bottom:8px}
+  .service-mobile-content .service-outcome{margin:0;padding-top:14px;border-top:1px solid #dce5dd}
+  .services-next{margin-top:24px;text-align:left}
+  .services-next p{font-size:14px}
+  .bookkeeping-site .getting-started-section,.bookkeeping-site .about-section{padding:42px 0}
+  .getting-started-list{gap:18px;margin-top:25px}
+  .getting-started-list li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:13px;padding-bottom:18px}
+  .process-number{grid-row:1/3;width:32px;height:32px;font-size:11px;margin:0}
+  .getting-started-list h3{font-size:17px;margin:3px 0 8px}
+  .getting-started-list p{font-size:14px;line-height:1.7}
+  .about-grid{gap:12px}
+  .about-grid p{font-size:14px;line-height:1.8}
+  .bookkeeping-site .faq-section{padding-top:42px;gap:12px}
+  .faq-list summary{font-size:14px;padding-top:16px;padding-bottom:16px}
+  .faq-list details p{font-size:14px}
+  .bookkeeping-site .client-support{padding-top:40px;padding-bottom:40px;gap:12px}
+  .client-support-icon{display:none}
+  .bookkeeping-site .contact-section{padding:42px 0}
+  .contact-grid{gap:24px}
+  .contact-grid h2{font-size:30px}
+  .contact-grid p{font-size:14px;line-height:1.75}
+  .contact-details{gap:16px}
+  .bookkeeping-site .footer-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+  .bookkeeping-site .footer-inner>.brand,.bookkeeping-site .footer-inner>span,.bookkeeping-site .footer-inner>a[href^="mailto:"]{grid-column:1/-1}
+}
