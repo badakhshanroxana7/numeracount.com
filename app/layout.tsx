@@ -6,9 +6,9 @@ const dmSans = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
 
 export const metadata: Metadata = {
-  title: "Numeracount | Bookkeeping Services",
+  title: "NumeraCount | Bookkeeping Services",
   icons: { icon: "/icon.svg" },
-  description: "Bookkeeping, reconciliations, monthly reporting, catch-up and cleanup, payroll support, and business financial guidance. Contact Numeracount at info@numeracount.com.",
+  description: "Bookkeeping, reconciliations, monthly reporting, catch-up and cleanup, payroll support, and business financial guidance. Contact NumeraCount at info@numeracount.com.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

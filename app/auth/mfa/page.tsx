@@ -7,7 +7,7 @@ import MfaForm from "./mfa-form";
 
 export const dynamic = "force-dynamic";
 // Keep native same-origin form POSTs identifiable; no-referrer makes their Origin null.
-export const metadata: Metadata = { title: "Staff MFA | Numeracount", referrer: "same-origin", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Staff MFA | NumeraCount", referrer: "same-origin", robots: { index: false, follow: false } };
 
 export default async function MfaPage() {
   const identity = await getIdentity();

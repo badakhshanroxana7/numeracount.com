@@ -20,6 +20,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (error) throw error;
     return NextResponse.json({ path, token: data.token }, { headers: { "Cache-Control": "no-store" } });
   } catch {
-    return NextResponse.json({ error: "Upload unavailable. Please contact Numeracount." }, { status: 500 });
+    return NextResponse.json({ error: "Upload unavailable. Please contact NumeraCount." }, { status: 500 });
   }
 }

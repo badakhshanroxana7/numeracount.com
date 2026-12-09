@@ -31,7 +31,7 @@ export async function ensurePortalRootFolder() {
   const response = await boxFetch("/folders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: "Numeracount Client Portal", parent: { id: "0" } }),
+    body: JSON.stringify({ name: "NumeraCount Client Portal", parent: { id: "0" } }),
   });
   const id = (await response.json()).id as string;
   await setBoxRootFolderId(id);

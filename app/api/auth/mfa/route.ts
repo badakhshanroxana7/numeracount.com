@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   const hasVerified = listed.all.some(factor => factor.status === "verified");
   if (input.action === "enroll") {
     if (hasVerified && !identity.mfaVerified) return reply({ error: "Verify an existing authenticator before adding another." }, 403);
-    const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", issuer: "Numeracount", friendlyName: `Authenticator ${crypto.randomUUID().slice(0, 8)}` });
+    const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", issuer: "NumeraCount", friendlyName: `Authenticator ${crypto.randomUUID().slice(0, 8)}` });
     if (error || !data) return reply({ error: error?.status === 429 ? "Please wait before trying setup again." : "Setup could not start. Remove an unfinished setup or try again.", }, error?.status === 429 ? 429 : 400);
     // Only this signed-in user's response contains the setup material. Never log it.
     return reply({ factorId: data.id, qrCode: data.totp.qr_code, secret: data.totp.secret });
